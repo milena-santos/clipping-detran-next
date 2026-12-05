@@ -14,7 +14,7 @@
     "test:coverage": "vitest run --coverage",
     "audit": "yarn audit --groups dependencies",
     "prepare": "husky",
-    "verify": "yarn format:check && yarn lint && yarn test:coverage"
+    "verify": "yarn format:check && yarn lint && yarn audit --groups dependencies --level high && yarn test:coverage"
   },
   "lint-staged": {
     "*.{ts,tsx,js,jsx,mjs,css,md,json}": [

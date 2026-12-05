@@ -1,6 +1,9 @@
 import type { Article } from "@/lib/api/articles";
 import { ArticleSource } from "@/components/article-source";
-import { formatInstantInSaoPaulo } from "@/lib/dates/sao-paulo";
+import {
+  formatCivilDatePt,
+  formatInstantInSaoPaulo,
+} from "@/lib/dates/sao-paulo";
 import { ArticleMention } from "@/components/article-mention";
 import { ArticleSummary } from "@/components/article-summary";
 
@@ -26,10 +29,10 @@ export function ArticleRow({ article }: { article: Article }) {
       </div>
 
       <p className="mt-3 text-xs text-text-muted">
+        {article.search_result_date
+          ? `Data do clipping ${formatCivilDatePt(article.search_result_date)} · `
+          : "Sem data indicada na busca · "}
         Descoberta {formatInstantInSaoPaulo(article.first_discovered_at)}
-        {article.published_at
-          ? ` · Publicação ${formatInstantInSaoPaulo(article.published_at)}`
-          : null}
       </p>
     </article>
   );

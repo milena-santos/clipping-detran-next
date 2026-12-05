@@ -12,7 +12,7 @@ async function listArticlesForDay(day: string, subjectId: string) {
   let page = 1;
   while (true) {
     const response = await listArticles({
-      firstDiscoveredOn: day,
+      clippingOn: day,
       subjectId,
       page,
       mentionStatus: "all",
@@ -50,7 +50,7 @@ export async function listArticlesInRange(
   const articlesByDay = await Promise.all(
     days.map((day) => listArticlesForDay(day, subjectId)),
   );
-  for (const article of articlesByDay.flat()) {
+  for (const article of articlesByDay.reverse().flat()) {
     if (seen.has(article.id)) {
       continue;
     }

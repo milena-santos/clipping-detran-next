@@ -1,11 +1,20 @@
 "use client";
 
+import Link from "next/link";
+import { civilDateInSaoPaulo, formatCivilDatePt } from "@/lib/dates/sao-paulo";
 import { useState, type FormEvent } from "react";
 import { useSubjects } from "@/components/subject-context";
 import { CollectionProgress } from "@/components/collection-progress";
 import { useCollectionJob } from "@/components/use-collection-job";
 
-export function CollectionLauncher({ onFinished }: { onFinished: () => void }) {
+type Props = {
+  onFinished: () => void;
+  onShowRound: (id: string, date?: string | null) => void;
+};
+
+export function CollectionLauncher({ onFinished, onShowRound }: Props) {
+  const today = civilDateInSaoPaulo();
+  const [requestedDate, setRequestedDate] = useState(today);
   const { subjects, subjectId } = useSubjects();
   const [selection, setSelection] = useState<string[] | null>(null);
   const { job, starting, start, startError, pollError } =
@@ -27,8 +36,8 @@ export function CollectionLauncher({ onFinished }: { onFinished: () => void }) {
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (selected.length > 0) {
-      void start(selected);
+    if (selected.length > 0 && requestedDate && requestedDate <= today) {
+      void start(selected, requestedDate);
     }
   }
 
@@ -55,6 +64,17 @@ export function CollectionLauncher({ onFinished }: { onFinished: () => void }) {
               </label>
             ))}
           </div>
+          <label className="flex w-fit flex-col gap-1 text-sm text-text">
+            Data do clipping
+            <input
+              type="date"
+              required
+              max={today}
+              value={requestedDate}
+              onChange={(event) => setRequestedDate(event.target.value)}
+              className="rounded-sm border border-border bg-surface px-2 py-1.5"
+            />
+          </label>
         </fieldset>
         <button
           type="submit"
@@ -63,6 +83,13 @@ export function CollectionLauncher({ onFinished }: { onFinished: () => void }) {
         >
           {starting ? "Registrando rodada…" : "Iniciar busca"}
         </button>
+        <p className="text-xs text-text-muted">
+          Para buscas automáticas, configure um horário em{" "}
+          <Link href="/agendamento" className="text-accent underline">
+            Agendamento
+          </Link>
+          .
+        </p>
         {startError && (
           <p role="alert" className="text-sm text-status-bad">
             {startError}
@@ -74,7 +101,26 @@ export function CollectionLauncher({ onFinished }: { onFinished: () => void }) {
           {pollError}
         </p>
       )}
-      {job && <CollectionProgress job={job} />}
+      {job && (
+        <div className="space-y-2">
+          {job.requested_date && (
+            <p className="text-sm text-text-muted">
+              Busca para {formatCivilDatePt(job.requested_date)}
+            </p>
+          )}
+          <CollectionProgress job={job} />
+          {job.collection_result &&
+            job.collection_result.articles_linked > 0 && (
+              <button
+                type="button"
+                onClick={() => onShowRound(job.id, job.requested_date)}
+                className="text-sm text-accent underline"
+              >
+                Ver todos os resultados desta rodada
+              </button>
+            )}
+        </div>
+      )}
     </section>
   );
 }

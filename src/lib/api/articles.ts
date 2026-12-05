@@ -15,7 +15,7 @@ export type Article = {
   source_name: string;
   source_icon: string | null;
   url: string;
-  published_at: string | null;
+  search_result_date: string | null;
   first_discovered_at: string;
   summary: string | null;
   summary_status: SummaryStatus;
@@ -63,7 +63,9 @@ export function invalidateArticles() {
 }
 
 export type ListArticlesParams = {
-  firstDiscoveredOn: string;
+  clippingOn?: string;
+  collectionJobId?: string;
+  firstDiscoveredOn?: string;
   subjectId?: string;
   page?: number;
   mentionStatus?: MentionStatus | "all";
@@ -72,7 +74,15 @@ export type ListArticlesParams = {
 
 function buildQuery(params: ListArticlesParams): string {
   const query = new URLSearchParams();
-  query.set("first_discovered_on", params.firstDiscoveredOn);
+  if (params.clippingOn) {
+    query.set("clipping_on", params.clippingOn);
+  }
+  if (params.collectionJobId) {
+    query.set("collection_job_id", params.collectionJobId);
+  }
+  if (params.firstDiscoveredOn) {
+    query.set("first_discovered_on", params.firstDiscoveredOn);
+  }
   if (params.subjectId) {
     query.set("subject_id", params.subjectId);
   }
