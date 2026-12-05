@@ -8,7 +8,7 @@ O GitHub Actions constrói a imagem com o [Dockerfile](../Dockerfile) e publica 
 | `env/dokploy.env.reference`              | Referência da URL pública da API por ambiente         |
 | `env/staging.github-environment.yaml`    | Checklist do GitHub Environment `staging`             |
 | `env/production.github-environment.yaml` | Checklist do GitHub Environment `production`          |
-| `../.github/workflows/ci.yml`            | PR/`push` em `staging`/`main` → lint, build, GHCR     |
+| `../.github/workflows/ci.yml`            | Jobs alinhados à API: `lint` → `test` → `build` (GHCR) |
 | `../.github/workflows/deploy.yml`        | Após CI ok no push → Dokploy `application.deploy`     |
 
 ## Branches e PR
