@@ -2,25 +2,25 @@
 
 Um app Next.js standalone. O browser fala só com a API via `fetch` e `Authorization: Token …`. Não há BFF nem proxy de API nesta versão.
 
-| Camada             | Papel                                                              |
-| ------------------ | ------------------------------------------------------------------ |
-| `src/app`          | Rotas (App Router). Login fora do shell; produto sob `(app)`.      |
-| `src/components`   | UI de tela e shell (sidebar, formulários, cards, progresso).       |
-| `src/lib/api`      | Cliente HTTP, erros e um módulo por recurso da API.                |
-| `src/lib/auth`     | Token e username em `localStorage` / `sessionStorage`.             |
-| `src/lib/articles` | Filtros, rótulos e texto de eventos da coleta (puro, testável).    |
-| `src/lib/dates`    | Dia civil em São Paulo.                                            |
-| `src/lib/env`      | `NEXT_PUBLIC_API_URL` obrigatória.                                 |
+| Camada             | Papel                                                           |
+| ------------------ | --------------------------------------------------------------- |
+| `src/app`          | Rotas (App Router). Login fora do shell; produto sob `(app)`.   |
+| `src/components`   | UI de tela e shell (sidebar, formulários, cards, progresso).    |
+| `src/lib/api`      | Cliente HTTP, erros e um módulo por recurso da API.             |
+| `src/lib/auth`     | Token e username em `localStorage` / `sessionStorage`.          |
+| `src/lib/articles` | Filtros, rótulos e texto de eventos da coleta (puro, testável). |
+| `src/lib/dates`    | Dia civil em São Paulo.                                         |
+| `src/lib/env`      | `NEXT_PUBLIC_API_URL` obrigatória.                              |
 
 ## Rotas
 
-| Rota           | Auth | Papel                                    |
-| -------------- | ---- | ---------------------------------------- |
-| `/login`       | Não  | Entrada; redireciona se já houver token. |
-| `/`            | Sim  | Clipping do dia + coleta manual.         |
-| `/visao-geral` | Sim  | Intervalo + faixas por menção.           |
-| `/consultas`   | Sim  | Assuntos e termos de busca.              |
-| `/agendamento` | Sim  | Horários; entrega por e-mail (Parte 7c). |
+| Rota           | Auth | Papel                                                |
+| -------------- | ---- | ---------------------------------------------------- |
+| `/login`       | Não  | Entrada; redireciona se já houver token.             |
+| `/`            | Sim  | Clipping do dia + coleta manual.                     |
+| `/visao-geral` | Sim  | Intervalo + faixas por menção.                       |
+| `/consultas`   | Sim  | Assuntos e termos de busca.                          |
+| `/agendamento` | Sim  | Horários; entrega por e-mail (Parte 7c).             |
 | `/conta`       | Sim  | Identidade (`GET`/`PATCH auth/me/`; menu do avatar). |
 
 `src/lib/api/me.ts` lê/atualiza o perfil e troca a senha (`POST auth/me/password/`).
