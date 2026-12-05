@@ -13,4 +13,4 @@ O GitHub Actions constrói a imagem com o [Dockerfile](../Dockerfile) e publica 
 
 ## Branches e PR
 
-Feature → **PR para `staging`** → merge dispara deploy stg → **PR `staging` → `main`** → prod.
+Push em feature → **PR automático para `staging`** → merge dispara deploy stg e apaga a branch (exceto `main`/`staging`) → **PR `staging` → `main`** → prod.
