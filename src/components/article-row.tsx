@@ -1,25 +1,13 @@
 import type { Article } from "@/lib/api/articles";
 import { ArticleSource } from "@/components/article-source";
 import { formatInstantInSaoPaulo } from "@/lib/dates/sao-paulo";
-import { mentionStatusLabel } from "@/lib/articles/labels";
+import { ArticleMention } from "@/components/article-mention";
 import { ArticleSummary } from "@/components/article-summary";
 
-type ArticleRowProps = {
-  article: Article;
-  showMention: boolean;
-};
-
-export function ArticleRow({ article, showMention }: ArticleRowProps) {
+export function ArticleRow({ article }: { article: Article }) {
   return (
     <article className="border-b border-border px-4 py-5 last:border-b-0 sm:px-6">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <ArticleSource name={article.source_name} icon={article.source_icon} />
-        <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs">
-          {showMention ? (
-            <span className="text-text-muted">{mentionStatusLabel(article.mention_status)}</span>
-          ) : null}
-        </div>
-      </div>
+      <ArticleSource name={article.source_name} icon={article.source_icon} />
 
       <h3 className="mt-2 text-lg font-medium leading-snug">
         <a
@@ -31,6 +19,7 @@ export function ArticleRow({ article, showMention }: ArticleRowProps) {
           {article.title}
         </a>
       </h3>
+      <ArticleMention article={article} />
 
       <div className="mt-3">
         <ArticleSummary article={article} />

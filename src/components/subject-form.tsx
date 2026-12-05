@@ -5,7 +5,8 @@ import { useSubjects } from "@/components/subject-context";
 import { ApiError } from "@/lib/api/errors";
 import { createSubject, suggestSubjectTerms } from "@/lib/api/subjects";
 
-const inputClass = "w-full rounded-sm border border-border bg-surface px-3 py-2 text-sm text-text";
+const inputClass =
+  "w-full rounded-sm border border-border bg-surface px-3 py-2 text-sm text-text";
 
 function splitTerms(input: string) {
   const terms = [];
@@ -34,10 +35,15 @@ export function SubjectForm() {
     setBusy("suggesting");
     setError("");
     try {
-      const response = await suggestSubjectTerms({ name: name.trim(), context: context.trim() });
+      const response = await suggestSubjectTerms({
+        name: name.trim(),
+        context: context.trim(),
+      });
       setTerms(response.terms.join("\n"));
     } catch {
-      setError("Não foi possível gerar sugestões. Você pode preencher os termos à mão.");
+      setError(
+        "Não foi possível gerar sugestões. Você pode preencher os termos à mão.",
+      );
     } finally {
       setBusy(null);
     }
@@ -62,7 +68,9 @@ export function SubjectForm() {
       setTerms("");
     } catch (caught) {
       if (caught instanceof ApiError && caught.status === 400) {
-        setError("Confira se o nome do assunto já existe e se os termos são distintos.");
+        setError(
+          "Confira se o nome do assunto já existe e se os termos são distintos.",
+        );
         return;
       }
       setError("Não foi possível salvar o assunto.");

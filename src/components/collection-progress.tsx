@@ -1,8 +1,15 @@
 "use client";
 
-import { CollectionPhase, type PhaseState } from "@/components/collection-phase";
+import {
+  CollectionPhase,
+  type PhaseState,
+} from "@/components/collection-phase";
 import { collectionEventPhase } from "@/lib/articles/collection-event";
-import type { CollectionEvent, CollectionJob, JobStatus } from "@/lib/api/collections";
+import type {
+  CollectionEvent,
+  CollectionJob,
+  JobStatus,
+} from "@/lib/api/collections";
 
 const phases = [
   { id: "search", label: "Buscar matérias" },
@@ -65,7 +72,10 @@ export function CollectionProgress({ job }: { job: CollectionJob }) {
   const result = job.collection_result;
   const currentPhase = latest && collectionEventPhase(latest);
   const recentSummaries = grouped.summary
-    .filter((event) => event.detail.status === "completed" && Boolean(event.detail.title))
+    .filter(
+      (event) =>
+        event.detail.status === "completed" && Boolean(event.detail.title),
+    )
     .slice(-3)
     .reverse();
 
@@ -118,11 +128,15 @@ export function CollectionProgress({ job }: { job: CollectionJob }) {
           <span>{result.results_received} resultados</span>
           <span>{result.articles_linked} matérias vinculadas</span>
           <span>{result.articles_new} novas</span>
-          {result.queries_failed > 0 && <span>{result.queries_failed} consultas com falha</span>}
+          {result.queries_failed > 0 && (
+            <span>{result.queries_failed} consultas com falha</span>
+          )}
         </p>
       )}
       {job.status === "failed" && (
-        <p className="mt-3 text-sm text-status-bad">A rodada foi interrompida.</p>
+        <p className="mt-3 text-sm text-status-bad">
+          A rodada foi interrompida.
+        </p>
       )}
     </section>
   );

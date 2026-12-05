@@ -4,7 +4,8 @@ import { readToken } from "@/lib/auth/token";
 const CACHE_TTL_MS = 30_000;
 const CACHE_LIMIT = 60;
 
-export type SummaryStatus = "pending" | "processing" | "completed" | "unavailable" | "failed";
+export type SummaryStatus =
+  "pending" | "processing" | "completed" | "unavailable" | "failed";
 
 export type MentionStatus = "matched" | "not_matched" | "unverified";
 
@@ -20,9 +21,13 @@ export type Article = {
   summary_status: SummaryStatus;
   summary_error: string | null;
   mention_status: MentionStatus;
+  mention_evidence: { text: string; location: "title" | "body" } | null;
 };
 
-type ArticleSummary = Pick<Article, "summary" | "summary_status" | "summary_error">;
+type ArticleSummary = Pick<
+  Article,
+  "summary" | "summary_status" | "summary_error"
+>;
 
 export function getArticleSummary(id: string) {
   return apiRequest<ArticleSummary>(`/api/v1/articles/${id}/summary/`);
@@ -30,7 +35,9 @@ export function getArticleSummary(id: string) {
 
 export async function generateArticleSummary(id: string) {
   try {
-    return await apiRequest<ArticleSummary>(`/api/v1/articles/${id}/summary/`, { method: "POST" });
+    return await apiRequest<ArticleSummary>(`/api/v1/articles/${id}/summary/`, {
+      method: "POST",
+    });
   } finally {
     invalidateArticles();
   }

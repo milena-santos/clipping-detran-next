@@ -9,13 +9,21 @@ import {
   type MentionBoard,
 } from "@/lib/api/articles-range";
 import { MENTION_LANES, type MentionFilter } from "@/lib/articles/filters";
-import { civilDateInSaoPaulo, daysBetweenCivil, shiftCivilDate } from "@/lib/dates/sao-paulo";
+import {
+  civilDateInSaoPaulo,
+  daysBetweenCivil,
+  shiftCivilDate,
+} from "@/lib/dates/sao-paulo";
 import { ArticleCardCompact } from "@/components/article-card-compact";
 import { useSubjects } from "@/components/subject-context";
 import { SubjectSelect } from "@/components/subject-select";
 
 export function OverviewBoard() {
-  const { subjectId, loading: subjectsLoading, error: subjectsError } = useSubjects();
+  const {
+    subjectId,
+    loading: subjectsLoading,
+    error: subjectsError,
+  } = useSubjects();
   const today = civilDateInSaoPaulo();
   const [from, setFrom] = useState(() => shiftCivilDate(today, -6));
   const [to, setTo] = useState(today);
@@ -35,7 +43,9 @@ export function OverviewBoard() {
       setError("");
       try {
         if (daysBetweenCivil(from, to) > maxRangeDays()) {
-          setError(`Escolha no máximo ${maxRangeDays()} dias (a API filtra um dia por vez).`);
+          setError(
+            `Escolha no máximo ${maxRangeDays()} dias (a API filtra um dia por vez).`,
+          );
           setBoard(emptyMentionBoard());
           return;
         }
@@ -74,8 +84,13 @@ export function OverviewBoard() {
   }, [from, to, subjectId, subjectsLoading]);
 
   const showAll = category === "all";
-  const lanes = MENTION_LANES.filter((lane) => showAll || lane.status === category);
-  const total = lanes.reduce((count, lane) => count + board[lane.status].length, 0);
+  const lanes = MENTION_LANES.filter(
+    (lane) => showAll || lane.status === category,
+  );
+  const total = lanes.reduce(
+    (count, lane) => count + board[lane.status].length,
+    0,
+  );
 
   return (
     <section className="flex min-h-0 flex-col gap-4">
@@ -93,7 +108,9 @@ export function OverviewBoard() {
             <select
               aria-labelledby="overview-category-label"
               value={category}
-              onChange={(event) => setCategory(event.target.value as MentionFilter)}
+              onChange={(event) =>
+                setCategory(event.target.value as MentionFilter)
+              }
               className="h-8 rounded-[var(--radius)] border border-border bg-surface px-2 text-sm text-text"
             >
               <option value="all">Todas</option>
@@ -123,7 +140,8 @@ export function OverviewBoard() {
             />
           </label>
           <p className="text-sm text-text-muted">
-            {total} {total === 1 ? "matéria" : "matérias"} · máx. {maxRangeDays()} dias
+            {total} {total === 1 ? "matéria" : "matérias"} · máx.{" "}
+            {maxRangeDays()} dias
           </p>
         </div>
         {subjectsError && (
@@ -134,10 +152,14 @@ export function OverviewBoard() {
       </div>
 
       {loading ? <p className="text-sm text-text-muted">Carregando…</p> : null}
-      {!loading && error ? <p className="text-sm text-status-bad">{error}</p> : null}
+      {!loading && error ? (
+        <p className="text-sm text-status-bad">{error}</p>
+      ) : null}
 
       {!loading && !error ? (
-        <div className={showAll ? "grid min-h-0 gap-3 lg:grid-cols-3" : undefined}>
+        <div
+          className={showAll ? "grid min-h-0 gap-3 lg:grid-cols-3" : undefined}
+        >
           {lanes.map((lane) => {
             const items = board[lane.status];
             return (
@@ -158,7 +180,9 @@ export function OverviewBoard() {
                   }
                 >
                   {items.length === 0 ? (
-                    <p className="px-1 py-4 text-xs text-text-muted">Nenhuma neste período.</p>
+                    <p className="px-1 py-4 text-xs text-text-muted">
+                      Nenhuma neste período.
+                    </p>
                   ) : null}
                   {items.map((article) => (
                     <ArticleCardCompact key={article.id} article={article} />

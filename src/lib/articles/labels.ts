@@ -34,10 +34,10 @@ export function summaryStatusTone(status: SummaryStatus): string {
 
 export function mentionStatusLabel(status: MentionStatus): string {
   if (status === "matched") {
-    return "Menção encontrada";
+    return "Menção explícita";
   }
   if (status === "not_matched") {
-    return "Sem menção encontrada";
+    return "Sem menção explícita";
   }
-  return "Não foi possível verificar";
+  return "Não verificado";
 }

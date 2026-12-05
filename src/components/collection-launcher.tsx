@@ -8,10 +8,13 @@ import { useCollectionJob } from "@/components/use-collection-job";
 export function CollectionLauncher({ onFinished }: { onFinished: () => void }) {
   const { subjects, subjectId } = useSubjects();
   const [selection, setSelection] = useState<string[] | null>(null);
-  const { job, starting, start, startError, pollError } = useCollectionJob(onFinished);
+  const { job, starting, start, startError, pollError } =
+    useCollectionJob(onFinished);
   const selected =
     selection ??
-    subjects.filter((subject) => subject.id === subjectId).map((subject) => subject.id);
+    subjects
+      .filter((subject) => subject.id === subjectId)
+      .map((subject) => subject.id);
   const active = Boolean(job && job.phase !== "done");
 
   function toggle(id: string) {
@@ -34,7 +37,9 @@ export function CollectionLauncher({ onFinished }: { onFinished: () => void }) {
       <form className="space-y-3" onSubmit={submit}>
         <fieldset disabled={starting || active} className="space-y-2">
           <legend className="font-medium text-text">Buscar agora</legend>
-          <p className="text-sm text-text-muted">Selecione os assuntos desta rodada.</p>
+          <p className="text-sm text-text-muted">
+            Selecione os assuntos desta rodada.
+          </p>
           <div className="flex flex-wrap gap-2">
             {subjects.map((subject) => (
               <label

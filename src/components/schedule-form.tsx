@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getCollectionSchedule, updateCollectionSchedule } from "@/lib/api/collection-schedule";
+import {
+  getCollectionSchedule,
+  updateCollectionSchedule,
+} from "@/lib/api/collection-schedule";
 import { ApiError } from "@/lib/api/errors";
 
 const TIME_SLOTS = [0, 1, 2];
@@ -41,7 +44,9 @@ export function ScheduleForm() {
         setLoaded(true);
       } catch (caught) {
         if (!cancelled) {
-          setError(scheduleError(caught, "Não foi possível carregar o agendamento."));
+          setError(
+            scheduleError(caught, "Não foi possível carregar o agendamento."),
+          );
         }
       } finally {
         if (!cancelled) {
@@ -73,7 +78,11 @@ export function ScheduleForm() {
       const schedule = await updateCollectionSchedule(runTimes);
       setSavedTimes(schedule.run_times);
       setTimes(fillTimeSlots(schedule.run_times));
-      setFeedback(schedule.run_times.length ? "Horários salvos." : "Agendamento desativado.");
+      setFeedback(
+        schedule.run_times.length
+          ? "Horários salvos."
+          : "Agendamento desativado.",
+      );
     } catch (caught) {
       setError(scheduleError(caught, "Não foi possível salvar o agendamento."));
     } finally {
@@ -117,7 +126,9 @@ export function ScheduleForm() {
               : "Nenhum horário agendado."}
           </p>
           <fieldset disabled={saving} className="space-y-2">
-            <legend className="text-sm text-text">Até três horários no fuso de São Paulo</legend>
+            <legend className="text-sm text-text">
+              Até três horários no fuso de São Paulo
+            </legend>
             {TIME_SLOTS.map((index) => (
               <div key={index} className="flex flex-wrap items-center gap-2">
                 <label className="flex items-center gap-2 text-sm text-text">
@@ -174,7 +185,11 @@ export function ScheduleForm() {
         </p>
       )}
       {error && !loaded && (
-        <button type="button" onClick={retry} className="text-sm text-accent underline">
+        <button
+          type="button"
+          onClick={retry}
+          className="text-sm text-accent underline"
+        >
           Tentar novamente
         </button>
       )}

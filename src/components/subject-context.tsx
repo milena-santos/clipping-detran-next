@@ -61,7 +61,9 @@ export function SubjectProvider({ children }: { children: ReactNode }) {
 
   const subjectId = selection || subjects[0]?.id || "";
   return (
-    <Subjects.Provider value={{ subjects, subjectId, selectSubject, loading, error, refresh }}>
+    <Subjects.Provider
+      value={{ subjects, subjectId, selectSubject, loading, error, refresh }}
+    >
       {children}
     </Subjects.Provider>
   );

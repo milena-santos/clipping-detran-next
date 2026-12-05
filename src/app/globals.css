@@ -49,6 +49,7 @@ body {
 }
 
 .font-display {
-  font-family: var(--font-playfair), "Playfair Display", ui-serif, Georgia, serif;
+  font-family:
+    var(--font-playfair), "Playfair Display", ui-serif, Georgia, serif;
   font-optical-sizing: auto;
 }

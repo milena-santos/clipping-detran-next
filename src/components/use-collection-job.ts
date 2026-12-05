@@ -2,7 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { ApiError } from "@/lib/api/errors";
-import { getCollection, startCollection, type CollectionJob } from "@/lib/api/collections";
+import {
+  getCollection,
+  startCollection,
+  type CollectionJob,
+} from "@/lib/api/collections";
 
 const JOB_KEY = "farol.collection";
 const POLL_INTERVAL = 1800;
@@ -54,7 +58,9 @@ export function useCollectionJob(onFinished: () => void) {
           setPollError("A rodada não está mais disponível.");
           return;
         }
-        setPollError("Conexão com o progresso interrompida. Tentando novamente…");
+        setPollError(
+          "Conexão com o progresso interrompida. Tentando novamente…",
+        );
       }
       timer = window.setTimeout(() => void poll(acceptedId), POLL_INTERVAL);
     }
@@ -76,7 +82,9 @@ export function useCollectionJob(onFinished: () => void) {
       setPollError("");
       setJobId(accepted.id);
     } catch {
-      setStartError("Não foi possível iniciar a busca. Verifique a seleção e tente novamente.");
+      setStartError(
+        "Não foi possível iniciar a busca. Verifique a seleção e tente novamente.",
+      );
     } finally {
       setStarting(false);
     }

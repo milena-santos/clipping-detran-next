@@ -1,4 +1,8 @@
-import { listArticles, type Article, type MentionStatus } from "@/lib/api/articles";
+import {
+  listArticles,
+  type Article,
+  type MentionStatus,
+} from "@/lib/api/articles";
 import { eachCivilDateInRange } from "@/lib/dates/sao-paulo";
 
 const MAX_RANGE_DAYS = 7;
@@ -43,7 +47,9 @@ export async function listArticlesInRange(
 
   const board = emptyMentionBoard();
   const seen = new Set<string>();
-  const articlesByDay = await Promise.all(days.map((day) => listArticlesForDay(day, subjectId)));
+  const articlesByDay = await Promise.all(
+    days.map((day) => listArticlesForDay(day, subjectId)),
+  );
   for (const article of articlesByDay.flat()) {
     if (seen.has(article.id)) {
       continue;

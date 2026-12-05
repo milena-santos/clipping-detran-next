@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 env:
   REGISTRY: ghcr.io
@@ -16,6 +15,9 @@ env:
 jobs:
   check:
     runs-on: ubuntu-latest
+    env:
+      HUSKY: "0"
+      NEXT_PUBLIC_API_URL: http://127.0.0.1:8000
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,22 +26,36 @@ jobs:
           cache: yarn
       - run: corepack enable && corepack prepare yarn@1.22.22 --activate
       - run: yarn install --frozen-lockfile
-      - name: ESLint
-        run: yarn lint
-      - name: Build
-        env:
-          NEXT_PUBLIC_API_URL: http://127.0.0.1:8000
-        run: yarn build
+      - run: yarn verify
+      - run: yarn build
 
   build:
     needs: check
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/staging')
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
-    environment: ${{ github.ref == 'refs/heads/main' && 'production' || 'staging' }}
+    environment: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
+    permissions:
+      contents: read
+      packages: write
     steps:
       - uses: actions/checkout@v4
-      - name: Image name (lowercase)
-        run: echo "IMAGE_NAME=${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+      - name: Validate deploy settings
+        env:
+          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
+        run: |
+          echo "IMAGE_NAME=${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
+          node <<'NODE'
+          const value = process.env.NEXT_PUBLIC_API_URL?.trim();
+          if (!value) throw new Error('Set NEXT_PUBLIC_API_URL in the GitHub Environment.');
+          const url = new URL(value);
+          if (url.protocol !== 'https:' || url.pathname !== '/' ||
+              url.username || url.password || url.search || url.hash) {
+            throw new Error('NEXT_PUBLIC_API_URL must be an HTTPS origin.');
+          }
+          if (url.hostname === 'example.com' || url.hostname.endsWith('.example.com')) {
+            throw new Error('Replace the example URL with the API origin for this environment.');
+          }
+          NODE
       - uses: docker/login-action@v3
         with:
           registry: ${{ env.REGISTRY }}
@@ -52,7 +68,6 @@ jobs:
           tags: |
             type=ref,event=branch
             type=sha,prefix=
-            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
       - uses: docker/build-push-action@v6
         with:
           context: .

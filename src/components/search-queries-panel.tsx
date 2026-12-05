@@ -10,11 +10,17 @@ export function SearchQueriesPanel() {
   return (
     <div className="space-y-4">
       <SubjectForm />
-      {loading && <p className="text-sm text-text-muted">Carregando assuntos…</p>}
+      {loading && (
+        <p className="text-sm text-text-muted">Carregando assuntos…</p>
+      )}
       {error && (
         <div role="alert" className="text-sm text-status-bad">
           {error}{" "}
-          <button type="button" className="underline" onClick={() => void refresh()}>
+          <button
+            type="button"
+            className="underline"
+            onClick={() => void refresh()}
+          >
             Tentar novamente
           </button>
         </div>

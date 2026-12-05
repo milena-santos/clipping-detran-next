@@ -52,7 +52,9 @@ describe("formatInstantInSaoPaulo", () => {
 
 describe("civilDateInSaoPaulo", () => {
   it("formats a given instant and the default clock", () => {
-    expect(civilDateInSaoPaulo(new Date("2026-12-05T15:00:00Z"))).toBe("2026-12-05");
+    expect(civilDateInSaoPaulo(new Date("2026-12-05T15:00:00Z"))).toBe(
+      "2026-12-05",
+    );
     expect(civilDateInSaoPaulo()).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 });

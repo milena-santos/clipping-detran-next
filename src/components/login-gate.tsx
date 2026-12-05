@@ -24,7 +24,9 @@ export function LoginGate() {
     <div className="w-full max-w-sm rounded-[var(--radius)] border border-border bg-surface p-6 shadow-none">
       <div className="mb-6 text-center">
         <p className="text-sm text-text-muted">Detran-MG</p>
-        <h1 className="font-display mt-1 text-4xl leading-none text-text">Farol</h1>
+        <h1 className="font-display mt-1 text-4xl leading-none text-text">
+          Farol
+        </h1>
         <p className="mt-2 text-sm text-text-muted">Sistema de clipping</p>
       </div>
       <LoginForm />

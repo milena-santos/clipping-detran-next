@@ -26,7 +26,10 @@ function resolveToken(options: RequestOptions): string | null {
   return readToken();
 }
 
-export async function apiRequest<T>(path: string, options: RequestOptions = {}): Promise<T> {
+export async function apiRequest<T>(
+  path: string,
+  options: RequestOptions = {},
+): Promise<T> {
   const headers: Record<string, string> = {
     Accept: "application/json",
   };

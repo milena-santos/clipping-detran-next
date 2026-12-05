@@ -10,7 +10,11 @@ import {
   type MentionFilter,
   type SummaryFilter,
 } from "@/lib/articles/filters";
-import { civilDateInSaoPaulo, formatCivilDatePt, shiftCivilDate } from "@/lib/dates/sao-paulo";
+import {
+  civilDateInSaoPaulo,
+  formatCivilDatePt,
+  shiftCivilDate,
+} from "@/lib/dates/sao-paulo";
 
 type DayClippingFiltersProps = {
   day: string;
@@ -117,7 +121,9 @@ export function DayClippingFilters({
           Situação do resumo
           <select
             value={summaryFilter}
-            onChange={(event) => onSummaryChange(event.target.value as SummaryFilter)}
+            onChange={(event) =>
+              onSummaryChange(event.target.value as SummaryFilter)
+            }
             className="rounded-sm border border-border bg-surface px-2 py-1.5 text-sm text-text"
           >
             {SUMMARY_OPTIONS.map((option) => (

@@ -1,7 +1,8 @@
 import { CollectionCurrentStep } from "@/components/collection-current-step";
 import type { CollectionEvent } from "@/lib/api/collections";
 
-export type PhaseState = "active" | "queued" | "complete" | "waiting" | "failed" | "skipped";
+export type PhaseState =
+  "active" | "queued" | "complete" | "waiting" | "failed" | "skipped";
 
 const labels: Record<PhaseState, string> = {
   active: "Em andamento",
@@ -67,7 +68,11 @@ export function CollectionPhase({
           <span className="text-xs text-text-muted">{labels[state]}</span>
         </div>
         {state === "active" && latest && (
-          <CollectionCurrentStep key={latest.id} event={latest} position={position?.detail} />
+          <CollectionCurrentStep
+            key={latest.id}
+            event={latest}
+            position={position?.detail}
+          />
         )}
         {state === "failed" && latest && (
           <p className="text-sm text-text-muted">{latest.detail.title}</p>

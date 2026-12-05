@@ -75,7 +75,15 @@ export function IconPanelLeft({ className }: IconProps) {
       fill="none"
       aria-hidden="true"
     >
-      <rect x="2" y="2.5" width="12" height="11" rx="1.5" stroke="currentColor" strokeWidth="1.5" />
+      <rect
+        x="2"
+        y="2.5"
+        width="12"
+        height="11"
+        rx="1.5"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
       <path d="M6 3v10" stroke="currentColor" strokeWidth="1.5" />
     </svg>
   );
@@ -97,7 +105,12 @@ export function IconNewspaper({ className }: IconProps) {
         strokeWidth="1.5"
       />
       <path d="M5 2.5h6v2H5v-2z" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M5 7.5h6M5 10h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path
+        d="M5 7.5h6M5 10h4"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -112,9 +125,33 @@ export function IconColumns({ className }: IconProps) {
       fill="none"
       aria-hidden="true"
     >
-      <rect x="2" y="3" width="4" height="10" rx="1" stroke="currentColor" strokeWidth="1.5" />
-      <rect x="7" y="3" width="4" height="10" rx="1" stroke="currentColor" strokeWidth="1.5" />
-      <rect x="12" y="3" width="2" height="10" rx="1" stroke="currentColor" strokeWidth="1.5" />
+      <rect
+        x="2"
+        y="3"
+        width="4"
+        height="10"
+        rx="1"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
+      <rect
+        x="7"
+        y="3"
+        width="4"
+        height="10"
+        rx="1"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
+      <rect
+        x="12"
+        y="3"
+        width="2"
+        height="10"
+        rx="1"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
     </svg>
   );
 }
@@ -130,7 +167,12 @@ export function IconClock({ className }: IconProps) {
       aria-hidden="true"
     >
       <circle cx="8" cy="8" r="6" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M8 4.5v4h3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path
+        d="M8 4.5v4h3"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }

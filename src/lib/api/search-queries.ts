@@ -7,6 +7,7 @@ export type SearchQuery = {
   provider: string;
   lookback_days: number;
   active: boolean;
+  verify_mention: boolean;
 };
 
 export function createSearchQuery(subject: string, term: string) {
@@ -16,9 +17,12 @@ export function createSearchQuery(subject: string, term: string) {
   });
 }
 
-export function setSearchQueryActive(id: string, active: boolean) {
+export function updateSearchQuery(
+  id: string,
+  changes: Partial<Pick<SearchQuery, "active" | "verify_mention">>,
+) {
   return apiRequest<SearchQuery>(`/api/v1/search-queries/${id}/`, {
     method: "PATCH",
-    body: { active },
+    body: changes,
   });
 }

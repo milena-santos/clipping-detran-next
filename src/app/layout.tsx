@@ -25,7 +25,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${plusJakarta.variable} ${playfairDisplay.variable}`}>
+    <html
+      lang="pt-BR"
+      className={`${plusJakarta.variable} ${playfairDisplay.variable}`}
+    >
       <body className={`${plusJakarta.className} antialiased`}>{children}</body>
     </html>
   );

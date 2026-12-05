@@ -34,7 +34,11 @@ type AppShellProps = {
 };
 
 export function AppShell({ children }: AppShellProps) {
-  const collapsed = useSyncExternalStore(subscribe, readCollapsed, getServerSnapshot);
+  const collapsed = useSyncExternalStore(
+    subscribe,
+    readCollapsed,
+    getServerSnapshot,
+  );
 
   return (
     <div className="flex min-h-screen flex-col bg-bg sm:flex-row">

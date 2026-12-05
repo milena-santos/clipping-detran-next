@@ -88,7 +88,9 @@ describe("apiRequest", () => {
           }),
       ),
     );
-    await expect(apiRequest("/api/v1/x/", { token: null })).rejects.toBeInstanceOf(ApiError);
+    await expect(
+      apiRequest("/api/v1/x/", { token: null }),
+    ).rejects.toBeInstanceOf(ApiError);
   });
 
   it("returns null for 204", async () => {
@@ -104,10 +106,15 @@ describe("apiRequest", () => {
       "fetch",
       vi.fn(
         async () =>
-          new Response("plain", { status: 200, headers: { "content-type": "text/plain" } }),
+          new Response("plain", {
+            status: 200,
+            headers: { "content-type": "text/plain" },
+          }),
       ),
     );
-    await expect(apiRequest<string>("/api/v1/x/", { token: null })).resolves.toBe("plain");
+    await expect(
+      apiRequest<string>("/api/v1/x/", { token: null }),
+    ).resolves.toBe("plain");
   });
 
   it("reads token from storage when not passed", async () => {

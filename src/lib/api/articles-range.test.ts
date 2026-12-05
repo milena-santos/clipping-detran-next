@@ -1,6 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { emptyMentionBoard, listArticlesInRange, maxRangeDays } from "@/lib/api/articles-range";
+import {
+  emptyMentionBoard,
+  listArticlesInRange,
+  maxRangeDays,
+} from "@/lib/api/articles-range";
 import type { Article } from "@/lib/api/articles";
 
 vi.mock("@/lib/api/articles", () => ({
@@ -9,7 +13,10 @@ vi.mock("@/lib/api/articles", () => ({
 
 import { listArticles } from "@/lib/api/articles";
 
-function article(id: string, mention_status: Article["mention_status"]): Article {
+function article(
+  id: string,
+  mention_status: Article["mention_status"],
+): Article {
   return {
     id,
     title: id,
@@ -22,6 +29,7 @@ function article(id: string, mention_status: Article["mention_status"]): Article
     summary_status: "pending",
     summary_error: null,
     mention_status,
+    mention_evidence: null,
   };
 }
 
@@ -31,28 +39,30 @@ describe("listArticlesInRange", () => {
   });
 
   it("rejects ranges longer than the max", async () => {
-    await expect(listArticlesInRange("2026-12-01", "2026-12-10", "sub")).rejects.toThrow(
-      /Intervalo máximo/,
-    );
+    await expect(
+      listArticlesInRange("2026-12-01", "2026-12-10", "sub"),
+    ).rejects.toThrow(/Intervalo máximo/);
   });
 
   it("aggregates unique articles into mention lanes", async () => {
-    vi.mocked(listArticles).mockImplementation(async ({ firstDiscoveredOn }) => {
-      if (firstDiscoveredOn === "2026-12-01") {
+    vi.mocked(listArticles).mockImplementation(
+      async ({ firstDiscoveredOn }) => {
+        if (firstDiscoveredOn === "2026-12-01") {
+          return {
+            count: 2,
+            next: null,
+            previous: null,
+            results: [article("a", "matched"), article("b", "not_matched")],
+          };
+        }
         return {
-          count: 2,
+          count: 1,
           next: null,
           previous: null,
-          results: [article("a", "matched"), article("b", "not_matched")],
+          results: [article("a", "matched"), article("c", "unverified")],
         };
-      }
-      return {
-        count: 1,
-        next: null,
-        previous: null,
-        results: [article("a", "matched"), article("c", "unverified")],
-      };
-    });
+      },
+    );
 
     const board = await listArticlesInRange("2026-12-01", "2026-12-02", "sub");
     expect(board.matched.map((item) => item.id)).toEqual(["a"]);

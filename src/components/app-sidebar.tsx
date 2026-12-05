@@ -16,7 +16,8 @@ type AppSidebarProps = {
   onToggle: () => void;
 };
 
-const iconHit = "flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius)]";
+const iconHit =
+  "flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--radius)]";
 
 function navClass(active: boolean, collapsed: boolean) {
   if (collapsed) {
@@ -75,7 +76,9 @@ export function AppSidebar({ collapsed, onToggle }: AppSidebarProps) {
           className={navClass(clippingActive, collapsed)}
         >
           <IconNewspaper />
-          {collapsed ? null : <span className="hidden sm:inline">Clipping do dia</span>}
+          {collapsed ? null : (
+            <span className="hidden sm:inline">Clipping do dia</span>
+          )}
         </Link>
         <Link
           href="/visao-geral"
@@ -84,7 +87,9 @@ export function AppSidebar({ collapsed, onToggle }: AppSidebarProps) {
           className={navClass(overviewActive, collapsed)}
         >
           <IconColumns />
-          {collapsed ? null : <span className="hidden sm:inline">Visão geral</span>}
+          {collapsed ? null : (
+            <span className="hidden sm:inline">Visão geral</span>
+          )}
         </Link>
         <Link
           href="/consultas"
@@ -93,7 +98,9 @@ export function AppSidebar({ collapsed, onToggle }: AppSidebarProps) {
           className={navClass(queriesActive, collapsed)}
         >
           <IconSearch />
-          {collapsed ? null : <span className="hidden sm:inline">Consultas</span>}
+          {collapsed ? null : (
+            <span className="hidden sm:inline">Consultas</span>
+          )}
         </Link>
         <Link
           href="/agendamento"
@@ -102,7 +109,9 @@ export function AppSidebar({ collapsed, onToggle }: AppSidebarProps) {
           className={navClass(scheduleActive, collapsed)}
         >
           <IconClock />
-          {collapsed ? null : <span className="hidden sm:inline">Agendamento</span>}
+          {collapsed ? null : (
+            <span className="hidden sm:inline">Agendamento</span>
+          )}
         </Link>
       </nav>
 

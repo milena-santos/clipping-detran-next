@@ -28,7 +28,8 @@ export function ArticleSummary({
   article: Article;
   compact?: boolean;
 }) {
-  const [result, setResult] = useState<Awaited<ReturnType<typeof getArticleSummary>>>();
+  const [result, setResult] =
+    useState<Awaited<ReturnType<typeof getArticleSummary>>>();
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const [pollError, setPollError] = useState("");
@@ -56,7 +57,9 @@ export function ArticleSummary({
         invalidateArticles();
       } catch (caught) {
         if (active) {
-          setPollError(summaryRequestError(caught, "Não foi possível verificar o resumo."));
+          setPollError(
+            summaryRequestError(caught, "Não foi possível verificar o resumo."),
+          );
         }
       }
     }
@@ -77,7 +80,10 @@ export function ArticleSummary({
       setResult(await generateArticleSummary(article.id));
     } catch (caught) {
       setError(
-        summaryRequestError(caught, "Não foi possível solicitar o resumo. Tente novamente."),
+        summaryRequestError(
+          caught,
+          "Não foi possível solicitar o resumo. Tente novamente.",
+        ),
       );
     } finally {
       setSending(false);
@@ -88,7 +94,10 @@ export function ArticleSummary({
   const pending = summary.summary_status === "pending";
   const generationError = failed || (pending && Boolean(summary.summary_error));
   const busy = sending || (processing && !pollError);
-  const message = error || pollError || (generationError ? "Não foi possível gerar o resumo." : "");
+  const message =
+    error ||
+    pollError ||
+    (generationError ? "Não foi possível gerar o resumo." : "");
   const actionClass =
     "rounded-sm border border-border px-2.5 py-1.5 text-xs text-accent hover:bg-surface-2";
 
@@ -114,7 +123,9 @@ export function ArticleSummary({
         </p>
       )}
       {!summary.summary && summary.summary_status === "unavailable" && (
-        <p className="text-xs text-text-muted">O conteúdo da fonte não pôde ser resumido.</p>
+        <p className="text-xs text-text-muted">
+          O conteúdo da fonte não pôde ser resumido.
+        </p>
       )}
       {message && (
         <p role="alert" className="text-xs text-status-bad">
@@ -122,12 +133,20 @@ export function ArticleSummary({
         </p>
       )}
       {!busy && (pending || failed) && (
-        <button type="button" className={actionClass} onClick={() => void generate()}>
+        <button
+          type="button"
+          className={actionClass}
+          onClick={() => void generate()}
+        >
           {generationError || error ? "Tentar novamente" : "Gerar resumo"}
         </button>
       )}
       {processing && pollError && (
-        <button type="button" className={actionClass} onClick={() => setPollError("")}>
+        <button
+          type="button"
+          className={actionClass}
+          onClick={() => setPollError("")}
+        >
           Verificar resumo
         </button>
       )}

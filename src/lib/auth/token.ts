@@ -17,7 +17,11 @@ export function readUsername(): string | null {
   return readFromStorages(USER_KEY);
 }
 
-export function writeSession(token: string, username: string, remember: boolean): void {
+export function writeSession(
+  token: string,
+  username: string,
+  remember: boolean,
+): void {
   const keep = remember ? window.localStorage : window.sessionStorage;
   const drop = remember ? window.sessionStorage : window.localStorage;
   drop.removeItem(TOKEN_KEY);

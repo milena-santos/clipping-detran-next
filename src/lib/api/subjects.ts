@@ -15,10 +15,13 @@ export function listSubjects() {
 }
 
 export function suggestSubjectTerms(input: SubjectInput) {
-  return apiRequest<{ terms: string[] }>("/api/v1/search-subjects/suggestions/", {
-    method: "POST",
-    body: input,
-  });
+  return apiRequest<{ terms: string[] }>(
+    "/api/v1/search-subjects/suggestions/",
+    {
+      method: "POST",
+      body: input,
+    },
+  );
 }
 
 export function createSubject(input: SubjectInput, terms: string[]) {

@@ -64,7 +64,10 @@ export function DayClipping({ revision }: { revision: number }) {
         setHasPrevPage(Boolean(response.previous));
         hasLoadedRef.current = true;
         if (page > 1) {
-          listTopRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+          listTopRef.current?.scrollIntoView({
+            block: "start",
+            behavior: "smooth",
+          });
         }
       } catch (caught) {
         if (cancelled) {
@@ -90,10 +93,17 @@ export function DayClipping({ revision }: { revision: number }) {
     return () => {
       cancelled = true;
     };
-  }, [day, page, mentionFilter, summaryFilter, subjectId, subjectsLoading, revision]);
+  }, [
+    day,
+    page,
+    mentionFilter,
+    summaryFilter,
+    subjectId,
+    subjectsLoading,
+    revision,
+  ]);
 
   const totalPages = Math.max(1, Math.ceil(count / PAGE_SIZE));
-  const showMention = mentionFilter !== "matched";
   const showPager = count > PAGE_SIZE;
 
   function onMentionChange(value: MentionFilter) {
@@ -150,7 +160,9 @@ export function DayClipping({ revision }: { revision: number }) {
 
       <div ref={listTopRef} />
 
-      {loading ? <p className="px-4 py-8 text-sm text-text-muted sm:px-6">Carregando…</p> : null}
+      {loading ? (
+        <p className="px-4 py-8 text-sm text-text-muted sm:px-6">Carregando…</p>
+      ) : null}
 
       {!loading && error ? (
         <p className="px-4 py-8 text-sm text-status-bad sm:px-6">{error}</p>
@@ -165,7 +177,7 @@ export function DayClipping({ revision }: { revision: number }) {
       {!loading && !error && articles.length > 0 ? (
         <div className={refreshing ? "opacity-60" : undefined}>
           {articles.map((article) => (
-            <ArticleRow key={article.id} article={article} showMention={showMention} />
+            <ArticleRow key={article.id} article={article} />
           ))}
         </div>
       ) : null}

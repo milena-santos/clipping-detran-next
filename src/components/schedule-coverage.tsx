@@ -21,14 +21,20 @@ export function ScheduleCoverage() {
           A coleta diária usa as consultas ativas de cada assunto.
         </p>
       </div>
-      {loading && <p className="p-4 text-sm text-text-muted sm:px-6">Carregando assuntos…</p>}
+      {loading && (
+        <p className="p-4 text-sm text-text-muted sm:px-6">
+          Carregando assuntos…
+        </p>
+      )}
       {error && (
         <p role="alert" className="p-4 text-sm text-status-bad sm:px-6">
           {error}
         </p>
       )}
       {!loading && !error && activeSubjects.length === 0 && (
-        <p className="p-4 text-sm text-text-muted sm:px-6">Nenhum assunto com consultas ativas.</p>
+        <p className="p-4 text-sm text-text-muted sm:px-6">
+          Nenhum assunto com consultas ativas.
+        </p>
       )}
       {activeSubjects.length > 0 && (
         <ul className="divide-y divide-border">
@@ -41,14 +47,18 @@ export function ScheduleCoverage() {
                 {subject.name}
               </span>
               <span className="shrink-0 text-xs text-text-muted">
-                {subject.count} {subject.count === 1 ? "consulta ativa" : "consultas ativas"}
+                {subject.count}{" "}
+                {subject.count === 1 ? "consulta ativa" : "consultas ativas"}
               </span>
             </li>
           ))}
         </ul>
       )}
       <div className="border-t border-border px-4 py-3 sm:px-6">
-        <Link href="/consultas" className="text-sm font-medium text-accent hover:underline">
+        <Link
+          href="/consultas"
+          className="text-sm font-medium text-accent hover:underline"
+        >
           Gerenciar consultas
         </Link>
       </div>

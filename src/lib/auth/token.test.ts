@@ -1,6 +1,12 @@
 import { beforeEach, describe, expect, it } from "vitest";
 
-import { authEventName, clearToken, readToken, readUsername, writeSession } from "@/lib/auth/token";
+import {
+  authEventName,
+  clearToken,
+  readToken,
+  readUsername,
+  writeSession,
+} from "@/lib/auth/token";
 
 function memoryStorage(): Storage {
   const map = new Map<string, string>();

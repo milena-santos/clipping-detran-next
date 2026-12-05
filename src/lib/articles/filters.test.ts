@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { MENTION_LANES, MENTION_OPTIONS, SUMMARY_OPTIONS } from "@/lib/articles/filters";
+import {
+  MENTION_LANES,
+  MENTION_OPTIONS,
+  SUMMARY_OPTIONS,
+} from "@/lib/articles/filters";
 
 describe("filter option catalogs", () => {
   it("exposes mention and summary choices", () => {

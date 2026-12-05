@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { mentionStatusLabel, summaryStatusLabel, summaryStatusTone } from "@/lib/articles/labels";
+import {
+  mentionStatusLabel,
+  summaryStatusLabel,
+  summaryStatusTone,
+} from "@/lib/articles/labels";
 
 describe("summaryStatusLabel", () => {
   it("maps each status", () => {
@@ -24,8 +28,8 @@ describe("summaryStatusTone", () => {
 
 describe("mentionStatusLabel", () => {
   it("maps each status", () => {
-    expect(mentionStatusLabel("matched")).toBe("Menção encontrada");
-    expect(mentionStatusLabel("not_matched")).toBe("Sem menção encontrada");
-    expect(mentionStatusLabel("unverified")).toBe("Não foi possível verificar");
+    expect(mentionStatusLabel("matched")).toBe("Menção explícita");
+    expect(mentionStatusLabel("not_matched")).toBe("Sem menção explícita");
+    expect(mentionStatusLabel("unverified")).toBe("Não verificado");
   });
 });

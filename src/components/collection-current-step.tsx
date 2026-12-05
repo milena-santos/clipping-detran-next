@@ -19,7 +19,10 @@ export function CollectionCurrentStep({
   position?: CollectionEvent["detail"];
 }) {
   const [now, setNow] = useState(Date.now);
-  const elapsed = Math.max(0, Math.floor((now - Date.parse(event.created_at)) / 1000));
+  const elapsed = Math.max(
+    0,
+    Math.floor((now - Date.parse(event.created_at)) / 1000),
+  );
   const delayed = elapsed >= (event.detail.wait_seconds ?? 0) + 45;
 
   useEffect(() => {
@@ -38,12 +41,15 @@ export function CollectionCurrentStep({
         <span>Atualização há {formatElapsed(elapsed)}</span>
       </div>
       {event.detail.title && (
-        <p className="break-words font-medium text-text">{event.detail.title}</p>
+        <p className="break-words font-medium text-text">
+          {event.detail.title}
+        </p>
       )}
       <p className="text-text-muted">{describeCollectionEvent(event)}</p>
       {delayed && (
         <p className="text-xs text-status-warn">
-          Ainda não chegou outra atualização. A tela continua consultando o progresso.
+          Ainda não chegou outra atualização. A tela continua consultando o
+          progresso.
         </p>
       )}
     </div>

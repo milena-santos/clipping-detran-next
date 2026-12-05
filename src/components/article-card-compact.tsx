@@ -1,6 +1,7 @@
 import type { Article } from "@/lib/api/articles";
 import { ArticleSource } from "@/components/article-source";
 import { ArticleSummary } from "@/components/article-summary";
+import { ArticleMention } from "@/components/article-mention";
 
 type ArticleCardCompactProps = {
   article: Article;
@@ -20,6 +21,7 @@ export function ArticleCardCompact({ article }: ArticleCardCompactProps) {
           {article.title}
         </a>
       </h3>
+      <ArticleMention article={article} />
       <div className="mt-2">
         <ArticleSummary article={article} compact />
       </div>

@@ -1,7 +1,12 @@
 import { apiRequest } from "@/lib/api/client";
 
 export type JobStatus =
-  "pending" | "running" | "succeeded" | "partial" | "failed" | "no_active_queries";
+  | "pending"
+  | "running"
+  | "succeeded"
+  | "partial"
+  | "failed"
+  | "no_active_queries";
 export type JobPhase = "queued" | "collecting" | "summarizing" | "done";
 
 export type CollectionEvent = {
@@ -19,7 +24,12 @@ export type CollectionEvent = {
   };
 };
 
-type AcceptedJob = { id: string; subject_ids: string[]; status: JobStatus; phase: JobPhase };
+type AcceptedJob = {
+  id: string;
+  subject_ids: string[];
+  status: JobStatus;
+  phase: JobPhase;
+};
 
 export type CollectionJob = AcceptedJob & {
   events: CollectionEvent[];
@@ -41,5 +51,7 @@ export function startCollection(subjectIds: string[]) {
 }
 
 export function getCollection(id: string, afterEvent = 0) {
-  return apiRequest<CollectionJob>(`/api/v1/collections/${id}/?after_event=${afterEvent}`);
+  return apiRequest<CollectionJob>(
+    `/api/v1/collections/${id}/?after_event=${afterEvent}`,
+  );
 }

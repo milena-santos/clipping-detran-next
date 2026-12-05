@@ -10,4 +10,4 @@ deploy:
 
 build:
   vars:
-    NEXT_PUBLIC_API_URL: "http://189.12.104.73:8001"
+    NEXT_PUBLIC_API_URL: ""

@@ -22,10 +22,18 @@ function SourceIcon({ src }: { src: string }) {
   );
 }
 
-export function ArticleSource({ name, icon }: { name: string; icon: string | null }) {
+export function ArticleSource({
+  name,
+  icon,
+}: {
+  name: string;
+  icon: string | null;
+}) {
   return (
     <p className="flex min-w-0 items-center gap-1.5 text-xs text-text-muted">
-      {icon?.startsWith("data:image/png;base64,") && <SourceIcon key={icon} src={icon} />}
+      {icon?.startsWith("data:image/png;base64,") && (
+        <SourceIcon key={icon} src={icon} />
+      )}
       <span className="truncate" title={name}>
         {name}
       </span>
