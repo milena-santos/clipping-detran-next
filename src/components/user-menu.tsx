@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { logout } from "@/lib/api/auth";
 import { readUsername } from "@/lib/auth/token";
@@ -71,7 +72,7 @@ export function UserMenu({ collapsed }: UserMenuProps) {
         className={
           collapsed
             ? "relative flex h-9 w-9 items-center justify-center rounded-[var(--radius)] text-text hover:bg-surface-2"
-            : "flex w-full items-center gap-2 rounded-[var(--radius)] px-2 py-2 text-text hover:bg-surface-2"
+            : "flex w-full items-center gap-2 rounded-[var(--radius)] py-2 text-text hover:bg-surface-2 sm:px-2"
         }
       >
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-surface-2 text-sm font-medium">
@@ -102,6 +103,14 @@ export function UserMenu({ collapsed }: UserMenuProps) {
               {username}
             </p>
           ) : null}
+          <Link
+            href="/conta"
+            role="menuitem"
+            onClick={() => setOpen(false)}
+            className="block w-full px-3 py-2 text-left text-sm text-text hover:bg-surface-2"
+          >
+            Conta
+          </Link>
           <button
             type="button"
             role="menuitem"

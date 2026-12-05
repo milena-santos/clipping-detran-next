@@ -41,12 +41,12 @@ export function AppSidebar({ collapsed, onToggle }: AppSidebarProps) {
 
   return (
     <aside
-      className={`sticky top-0 z-30 flex w-full shrink-0 items-center border-b border-border bg-surface transition-[width] duration-200 sm:h-dvh sm:flex-col sm:items-stretch sm:border-r sm:border-b-0 ${
+      className={`sticky top-0 z-30 flex w-full shrink-0 items-center border-b border-border bg-surface px-4 transition-[width] duration-200 sm:h-dvh sm:flex-col sm:items-stretch sm:border-r sm:border-b-0 sm:px-0 ${
         collapsed ? "sm:w-[72px]" : "sm:w-56"
       }`}
     >
       <div
-        className={`flex items-center px-2 py-3 sm:border-b sm:border-border sm:px-3 sm:py-4 ${
+        className={`flex items-center py-3 sm:border-b sm:border-border sm:px-3 sm:py-4 ${
           collapsed ? "justify-center" : "justify-between gap-2"
         }`}
       >
@@ -67,7 +67,7 @@ export function AppSidebar({ collapsed, onToggle }: AppSidebarProps) {
       </div>
 
       <nav
-        className={`flex flex-1 justify-end gap-1 px-1 py-2 sm:flex-col sm:justify-start sm:px-2 ${collapsed ? "sm:items-center" : ""}`}
+        className={`flex flex-1 justify-end gap-1 py-2 sm:flex-col sm:justify-start sm:px-2 ${collapsed ? "sm:items-center" : ""}`}
       >
         <Link
           href="/"
@@ -116,7 +116,7 @@ export function AppSidebar({ collapsed, onToggle }: AppSidebarProps) {
       </nav>
 
       <div
-        className={`p-1 sm:border-t sm:border-border sm:p-2 ${collapsed ? "flex justify-center" : ""}`}
+        className={`ml-1 py-1 sm:ml-0 sm:border-t sm:border-border sm:p-2 ${collapsed ? "flex justify-center" : ""}`}
       >
         <UserMenu collapsed={collapsed} />
       </div>

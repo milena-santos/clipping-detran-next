@@ -93,10 +93,12 @@ export function OverviewBoard() {
   );
 
   return (
-    <section className="flex min-h-0 flex-col gap-4">
+    <section className="@container flex min-h-0 min-w-0 flex-col gap-4">
       <div className="rounded-[var(--radius)] border border-border bg-surface px-4 py-3 sm:px-6">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <h2 className="text-base font-medium text-text">Visão geral</h2>
+        <div className="grid grid-cols-2 gap-x-3 gap-y-2 [&>label]:min-w-0 [&>label]:flex-col [&>label]:items-stretch [&>label>*]:min-w-0 [&>label>*]:max-w-full sm:flex sm:flex-wrap sm:items-center sm:gap-x-4 sm:[&>label]:flex-row sm:[&>label]:items-center">
+          <h2 className="col-span-2 text-base font-medium text-text">
+            Visão geral
+          </h2>
           <SubjectSelect
             onChange={() => {
               setBoard(emptyMentionBoard());
@@ -139,7 +141,7 @@ export function OverviewBoard() {
               className="h-8 rounded-[var(--radius)] border border-border bg-surface px-2 text-sm text-text"
             />
           </label>
-          <p className="text-sm text-text-muted">
+          <p className="col-span-2 text-sm text-text-muted">
             {total} {total === 1 ? "matéria" : "matérias"} · máx.{" "}
             {maxRangeDays()} dias
           </p>
@@ -157,40 +159,56 @@ export function OverviewBoard() {
       ) : null}
 
       {!loading && !error ? (
-        <div
-          className={showAll ? "grid min-h-0 gap-3 lg:grid-cols-3" : undefined}
-        >
-          {lanes.map((lane) => {
-            const items = board[lane.status];
-            return (
-              <section
-                key={lane.status}
-                aria-label={lane.label}
-                className="flex min-h-72 flex-col rounded-[var(--radius)] border border-border bg-surface"
-              >
-                <div className="flex items-center justify-between border-b border-border px-3 py-2">
-                  <p className="text-sm font-medium text-text">{lane.label}</p>
-                  <p className="text-xs text-text-muted">{items.length}</p>
-                </div>
-                <div
-                  className={
-                    showAll
-                      ? "flex flex-1 flex-col gap-2 overflow-auto p-2"
-                      : "gap-2 p-2 md:columns-2 xl:columns-3 [&>article]:mb-2 [&>article]:break-inside-avoid"
-                  }
+        <div className="min-w-0">
+          {showAll && (
+            <p className="mb-2 text-xs text-text-muted @min-[56rem]:hidden">
+              Deslize para o lado para ver as outras colunas.
+            </p>
+          )}
+          <div
+            role={showAll ? "region" : undefined}
+            aria-label={showAll ? "Categorias da visão geral" : undefined}
+            tabIndex={showAll ? 0 : undefined}
+            className={
+              showAll
+                ? "grid min-w-0 snap-x snap-mandatory auto-cols-[100%] grid-flow-col gap-3 overflow-x-auto pb-2 @min-[56rem]:grid-flow-row @min-[56rem]:grid-cols-3"
+                : undefined
+            }
+          >
+            {lanes.map((lane) => {
+              const items = board[lane.status];
+              return (
+                <section
+                  key={lane.status}
+                  aria-label={lane.label}
+                  className="flex min-h-72 min-w-0 snap-start flex-col rounded-[var(--radius)] border border-border bg-surface"
                 >
-                  {items.length === 0 ? (
-                    <p className="px-1 py-4 text-xs text-text-muted">
-                      Nenhuma neste período.
+                  <div className="flex items-center justify-between border-b border-border px-3 py-2">
+                    <p className="text-sm font-medium text-text">
+                      {lane.label}
                     </p>
-                  ) : null}
-                  {items.map((article) => (
-                    <ArticleCardCompact key={article.id} article={article} />
-                  ))}
-                </div>
-              </section>
-            );
-          })}
+                    <p className="text-xs text-text-muted">{items.length}</p>
+                  </div>
+                  <div
+                    className={
+                      showAll
+                        ? "flex flex-1 flex-col gap-2 p-2 [overflow-wrap:anywhere]"
+                        : "gap-2 p-2 [overflow-wrap:anywhere] md:columns-2 xl:columns-3 [&>article]:mb-2 [&>article]:break-inside-avoid"
+                    }
+                  >
+                    {items.length === 0 ? (
+                      <p className="px-1 py-4 text-xs text-text-muted">
+                        Nenhuma neste período.
+                      </p>
+                    ) : null}
+                    {items.map((article) => (
+                      <ArticleCardCompact key={article.id} article={article} />
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
         </div>
       ) : null}
     </section>

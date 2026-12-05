@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { login } from "@/lib/api/auth";
 import { ApiError } from "@/lib/api/errors";
 import { writeSession } from "@/lib/auth/token";
+import { PasswordField } from "@/components/password-field";
 
 export function LoginForm() {
   const router = useRouter();
@@ -48,18 +49,14 @@ export function LoginForm() {
           required
         />
       </label>
-      <label className="flex flex-col gap-1 text-sm text-text">
-        Senha
-        <input
-          name="password"
-          type="password"
-          autoComplete="current-password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          className="rounded-[var(--radius)] border border-border bg-surface px-3 py-2 text-text outline-none focus:border-accent"
-          required
-        />
-      </label>
+      <PasswordField
+        label="Senha"
+        name="password"
+        autoComplete="current-password"
+        value={password}
+        onChange={setPassword}
+        required
+      />
       <label className="flex items-center gap-2 text-sm text-text">
         <input
           type="checkbox"

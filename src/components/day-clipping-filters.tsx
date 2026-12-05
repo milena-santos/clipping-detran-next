@@ -18,6 +18,8 @@ import {
 
 type DayClippingFiltersProps = {
   day: string;
+  round: { id: string; date?: string | null } | null;
+  onCloseRound: () => void;
   count: number;
   mentionFilter: MentionFilter;
   summaryFilter: SummaryFilter;
@@ -32,6 +34,8 @@ const calendarButton =
 
 export function DayClippingFilters({
   day,
+  round,
+  onCloseRound,
   count,
   mentionFilter,
   summaryFilter,
@@ -47,54 +51,80 @@ export function DayClippingFilters({
   return (
     <div className="border-b border-border px-4 py-3 sm:px-6">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <h2 className="text-base font-medium text-text">Clipping do dia</h2>
-        <SubjectSelect onChange={onSubjectChange} />
+        <h2 className="text-base font-medium text-text">
+          {round ? "Resultados da rodada" : "Clipping do dia"}
+        </h2>
+        {round ? (
+          <button
+            type="button"
+            onClick={onCloseRound}
+            className="text-sm text-accent underline"
+          >
+            Voltar ao clipping
+          </button>
+        ) : (
+          <SubjectSelect onChange={onSubjectChange} />
+        )}
         {error && (
           <p role="alert" className="text-sm text-status-bad">
             {error}
           </p>
         )}
-        <div className="flex flex-wrap items-center gap-1">
-          <button
-            type="button"
-            aria-label="Dia anterior"
-            onClick={() => onDayChange(shiftCivilDate(day, -1))}
-            className={calendarButton}
-          >
-            <IconChevronLeft />
-          </button>
-          <p className="min-w-28 px-1 text-center text-sm font-medium text-text">
-            {formatCivilDatePt(day)}
+        {round?.date && (
+          <p className="text-sm text-text-muted">
+            {formatCivilDatePt(round.date)}
           </p>
-          <button
-            type="button"
-            aria-label="Próximo dia"
-            onClick={() => onDayChange(shiftCivilDate(day, 1))}
-            className={calendarButton}
-          >
-            <IconChevronRight />
-          </button>
-          {day !== today && (
+        )}
+        {!round && (
+          <div className="flex flex-wrap items-center gap-1">
             <button
               type="button"
-              onClick={() => onDayChange(today)}
-              className="rounded-sm px-2 py-1 text-xs text-accent hover:underline"
+              aria-label="Dia anterior"
+              onClick={() => onDayChange(shiftCivilDate(day, -1))}
+              className={calendarButton}
             >
-              Hoje
+              <IconChevronLeft />
             </button>
-          )}
-          <input
-            type="date"
-            value={day}
-            aria-label="Escolher dia"
-            onChange={(event) => onDayChange(event.target.value)}
-            className="h-8 rounded-sm border border-border bg-surface px-2 text-xs text-text"
-          />
-        </div>
+            <p className="min-w-28 px-1 text-center text-sm font-medium text-text">
+              {formatCivilDatePt(day)}
+            </p>
+            <button
+              type="button"
+              aria-label="Próximo dia"
+              disabled={day >= today}
+              onClick={() => onDayChange(shiftCivilDate(day, 1))}
+              className={calendarButton}
+            >
+              <IconChevronRight />
+            </button>
+            {day !== today && (
+              <button
+                type="button"
+                onClick={() => onDayChange(today)}
+                className="rounded-sm px-2 py-1 text-xs text-accent hover:underline"
+              >
+                Hoje
+              </button>
+            )}
+            <input
+              type="date"
+              value={day}
+              aria-label="Escolher dia"
+              max={today}
+              onChange={(event) => onDayChange(event.target.value)}
+              className="h-8 rounded-sm border border-border bg-surface px-2 text-xs text-text"
+            />
+          </div>
+        )}
         <p className="text-sm text-text-muted">
           {count} {count === 1 ? "matéria" : "matérias"}
         </p>
       </div>
+      {!round && (
+        <p className="mt-2 text-xs text-text-muted">
+          Matérias com data de publicação ou atualização indicada na busca.
+        </p>
+      )}
       <div className="mt-3 flex flex-wrap items-center gap-2">
         {MENTION_OPTIONS.map((option) => (
           <button

@@ -1,6 +1,6 @@
 # Infraestrutura do frontend
 
-O GitHub Actions constrói a imagem com o [Dockerfile](../Dockerfile) e publica no GHCR. O Dokploy usa uma **Application** com provedor Docker. O [guia de deploy](../docs/deployment.md) descreve branches, domínios, build e validação.
+O GitHub Actions constrói a imagem com o [Dockerfile](../Dockerfile) e publica no GHCR. O Dokploy usa uma **Application** com provedor Docker. Documentação do front: [system.md](../docs/system.md). Deploy: [deployment.md](../docs/deployment.md). CI e scripts: [operations.md](../docs/operations.md).
 
 | Arquivo                                  | Papel                                                 |
 | ---------------------------------------- | ----------------------------------------------------- |

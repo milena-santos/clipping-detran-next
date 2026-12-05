@@ -11,13 +11,21 @@ import { useSubjects } from "@/components/subject-context";
 
 const PAGE_SIZE = 20;
 
-export function DayClipping({ revision }: { revision: number }) {
+type Props = {
+  revision: number;
+  round: { id: string; date?: string | null } | null;
+  onCloseRound: () => void;
+};
+
+export function DayClipping({ revision, round, onCloseRound }: Props) {
   const { subjectId, loading: subjectsLoading } = useSubjects();
   const listTopRef = useRef<HTMLDivElement>(null);
   const hasLoadedRef = useRef(false);
   const [day, setDay] = useState(civilDateInSaoPaulo);
   const [page, setPage] = useState(1);
-  const [mentionFilter, setMentionFilter] = useState<MentionFilter>("matched");
+  const [mentionFilter, setMentionFilter] = useState<MentionFilter>(
+    round ? "all" : "matched",
+  );
   const [summaryFilter, setSummaryFilter] = useState<SummaryFilter>("all");
   const [articles, setArticles] = useState<Article[]>([]);
   const [count, setCount] = useState(0);
@@ -42,8 +50,9 @@ export function DayClipping({ revision }: { revision: number }) {
       setError("");
       try {
         const response = await listArticles({
-          firstDiscoveredOn: day,
-          subjectId,
+          clippingOn: round ? undefined : day,
+          collectionJobId: round?.id,
+          subjectId: round ? undefined : subjectId,
           page,
           mentionStatus: mentionFilter,
           summaryStatus: summaryFilter === "all" ? undefined : summaryFilter,
@@ -101,6 +110,7 @@ export function DayClipping({ revision }: { revision: number }) {
     subjectId,
     subjectsLoading,
     revision,
+    round,
   ]);
 
   const totalPages = Math.max(1, Math.ceil(count / PAGE_SIZE));
@@ -149,6 +159,8 @@ export function DayClipping({ revision }: { revision: number }) {
     <section className="rounded-[var(--radius)] border border-border bg-surface">
       <DayClippingFilters
         day={day}
+        round={round}
+        onCloseRound={onCloseRound}
         count={count}
         mentionFilter={mentionFilter}
         summaryFilter={summaryFilter}
@@ -170,7 +182,7 @@ export function DayClipping({ revision }: { revision: number }) {
 
       {!loading && !error && articles.length === 0 ? (
         <p className="px-4 py-8 text-sm text-text-muted sm:px-6">
-          Nenhuma matéria neste dia com os filtros atuais.
+          Nenhuma matéria com os filtros atuais.
         </p>
       ) : null}
 

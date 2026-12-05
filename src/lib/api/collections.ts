@@ -27,6 +27,7 @@ export type CollectionEvent = {
 type AcceptedJob = {
   id: string;
   subject_ids: string[];
+  requested_date?: string | null;
   status: JobStatus;
   phase: JobPhase;
 };
@@ -43,10 +44,10 @@ export type CollectionJob = AcceptedJob & {
   } | null;
 };
 
-export function startCollection(subjectIds: string[]) {
+export function startCollection(subjectIds: string[], requestedDate: string) {
   return apiRequest<AcceptedJob>("/api/v1/collections/", {
     method: "POST",
-    body: { subject_ids: subjectIds },
+    body: { subject_ids: subjectIds, requested_date: requestedDate },
   });
 }
 

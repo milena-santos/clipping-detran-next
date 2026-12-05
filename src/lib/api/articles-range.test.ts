@@ -23,7 +23,7 @@ function article(
     source_name: "Fonte",
     source_icon: null,
     url: `https://example.com/${id}`,
-    published_at: null,
+    search_result_date: null,
     first_discovered_at: "2026-12-01T12:00:00Z",
     summary: null,
     summary_status: "pending",
@@ -45,24 +45,22 @@ describe("listArticlesInRange", () => {
   });
 
   it("aggregates unique articles into mention lanes", async () => {
-    vi.mocked(listArticles).mockImplementation(
-      async ({ firstDiscoveredOn }) => {
-        if (firstDiscoveredOn === "2026-12-01") {
-          return {
-            count: 2,
-            next: null,
-            previous: null,
-            results: [article("a", "matched"), article("b", "not_matched")],
-          };
-        }
+    vi.mocked(listArticles).mockImplementation(async ({ clippingOn }) => {
+      if (clippingOn === "2026-12-01") {
         return {
-          count: 1,
+          count: 2,
           next: null,
           previous: null,
-          results: [article("a", "matched"), article("c", "unverified")],
+          results: [article("a", "matched"), article("b", "not_matched")],
         };
-      },
-    );
+      }
+      return {
+        count: 1,
+        next: null,
+        previous: null,
+        results: [article("a", "matched"), article("c", "unverified")],
+      };
+    });
 
     const board = await listArticlesInRange("2026-12-01", "2026-12-02", "sub");
     expect(board.matched.map((item) => item.id)).toEqual(["a"]);

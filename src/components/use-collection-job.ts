@@ -72,11 +72,11 @@ export function useCollectionJob(onFinished: () => void) {
     };
   }, [jobId, onFinished]);
 
-  async function start(subjectIds: string[]) {
+  async function start(subjectIds: string[], requestedDate: string) {
     setStarting(true);
     setStartError("");
     try {
-      const accepted = await startCollection(subjectIds);
+      const accepted = await startCollection(subjectIds, requestedDate);
       window.sessionStorage.setItem(JOB_KEY, accepted.id);
       setJob({ ...accepted, events: [], error: "", collection_result: null });
       setPollError("");
