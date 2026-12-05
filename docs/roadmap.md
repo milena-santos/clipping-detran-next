@@ -8,15 +8,15 @@ Código plano: cliente HTTP único, pouca repetição, sem condicionais aninhada
 
 Shell autenticado = **sidebar** recolhível (não header cheio de botões). Conta (avatar → menu) na base da sidebar — **não** é item do `nav`.
 
-| Item na sidebar     | Papel                                                   |
-| ------------------- | ------------------------------------------------------- |
-| **Clipping do dia** | Leitura do relatório de **um** dia (feed)               |
-| **Visão geral**     | Intervalo de dias + **faixas** por menção (scan/volume) |
-| **Consultas**       | Ligar/desligar termos de busca                          |
+| Item na sidebar     | Papel                                                       |
+| ------------------- | ----------------------------------------------------------- |
+| **Clipping do dia** | Leitura do relatório de **um** dia (feed)                   |
+| **Visão geral**     | Intervalo de dias + **faixas** por menção (scan/volume)     |
+| **Consultas**       | Ligar/desligar termos de busca                              |
 | **Agendamento**     | Horários da coleta + **entrega por e-mail** (destinatários) |
 
-| Fora da sidebar     | Papel                                                   |
-| ------------------- | ------------------------------------------------------- |
+| Fora da sidebar      | Papel                                                         |
+| -------------------- | ------------------------------------------------------------- |
 | **Conta** (`/conta`) | Identidade do operador (via menu do avatar). Sem item de nav. |
 
 **Coleta agora** não é item de menu. É **CTA + painel de progresso na home do clipping**. Progresso fica no mesmo contexto da listagem.
