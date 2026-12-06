@@ -116,7 +116,7 @@ export function SubjectForm() {
         onClick={() => void suggest()}
       >
         {busy === "suggesting" && "Gerando sugestões…"}
-        {busy !== "suggesting" && "Sugerir termos com IA"}
+        {busy !== "suggesting" && "Sugerir termos"}
       </button>
       <label className="block space-y-1 text-sm text-text">
         <span>Termos aprovados · um por linha</span>

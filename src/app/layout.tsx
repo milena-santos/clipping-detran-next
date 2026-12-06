@@ -15,7 +15,7 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Farol — Clipping",
+  title: "Farol | Clipping",
   description: "Sistema de clipping diário por assunto",
 };
 
