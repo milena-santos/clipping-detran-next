@@ -132,7 +132,7 @@ export function DayClippingFilters({
             type="button"
             aria-pressed={mentionFilter === option.value}
             onClick={() => onMentionChange(option.value)}
-            className="rounded-sm border border-border px-2.5 py-1 text-xs text-text hover:bg-surface-2 aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-fg"
+            className="rounded-sm border border-border px-2.5 py-1 text-xs text-text hover:bg-surface-2 aria-pressed:border-accent aria-pressed:bg-primary aria-pressed:text-accent-fg"
           >
             {option.label}
           </button>

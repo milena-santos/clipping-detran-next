@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { logout } from "@/lib/api/auth";
 import { readUsername } from "@/lib/auth/token";
 import { IconChevronDown } from "@/components/icons";
+import { ThemeSwitch } from "@/components/theme-switch";
 
 type UserMenuProps = {
   collapsed: boolean;
@@ -20,6 +21,7 @@ function initialFromUsername(username: string | null) {
 
 export function UserMenu({ collapsed }: UserMenuProps) {
   const router = useRouter();
+  const popupId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [leaving, setLeaving] = useState(false);
@@ -66,7 +68,7 @@ export function UserMenu({ collapsed }: UserMenuProps) {
       <button
         type="button"
         aria-expanded={open}
-        aria-haspopup="menu"
+        aria-controls={open ? popupId : undefined}
         title={username ?? "Conta"}
         onClick={() => setOpen((current) => !current)}
         className={
@@ -95,7 +97,7 @@ export function UserMenu({ collapsed }: UserMenuProps) {
       </button>
       {open ? (
         <div
-          role="menu"
+          id={popupId}
           className={`absolute right-0 z-20 min-w-40 rounded-sm border border-border bg-surface py-1 ${menuPosition}`}
         >
           {username ? (
@@ -105,15 +107,14 @@ export function UserMenu({ collapsed }: UserMenuProps) {
           ) : null}
           <Link
             href="/conta"
-            role="menuitem"
             onClick={() => setOpen(false)}
             className="block w-full px-3 py-2 text-left text-sm text-text hover:bg-surface-2"
           >
             Conta
           </Link>
+          <ThemeSwitch />
           <button
             type="button"
-            role="menuitem"
             onClick={onLogout}
             disabled={leaving}
             className="block w-full px-3 py-2 text-left text-sm text-text disabled:opacity-60 hover:bg-surface-2"

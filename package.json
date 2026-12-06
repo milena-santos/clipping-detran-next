@@ -17,12 +17,11 @@
     "verify": "yarn format:check && yarn lint && yarn audit --groups dependencies --level high && yarn test:coverage"
   },
   "lint-staged": {
-    "*.{ts,tsx,js,jsx,mjs,css,md,json}": [
-      "prettier --write"
-    ],
     "*.{ts,tsx,js,jsx,mjs}": [
-      "eslint --fix"
-    ]
+      "node ./node_modules/prettier/bin/prettier.cjs --write",
+      "node ./node_modules/eslint/bin/eslint.js --fix"
+    ],
+    "*.{css,md,json}": "node ./node_modules/prettier/bin/prettier.cjs --write"
   },
   "dependencies": {
     "next": "^16.5.0",

@@ -162,7 +162,7 @@ export function ScheduleForm() {
             <button
               type="submit"
               disabled={saving || !hasChanges || hasDuplicates}
-              className="rounded-sm bg-accent px-3 py-2 text-sm text-accent-fg disabled:opacity-50"
+              className="rounded-sm bg-primary px-3 py-2 text-sm text-accent-fg disabled:opacity-50"
             >
               Salvar horários
             </button>
