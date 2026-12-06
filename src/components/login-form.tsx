@@ -70,7 +70,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={pending}
-        className="rounded-[var(--radius)] bg-accent px-3 py-2 text-sm text-accent-fg disabled:opacity-60"
+        className="rounded-[var(--radius)] bg-primary px-3 py-2 text-sm text-accent-fg disabled:opacity-60"
       >
         Entrar
       </button>

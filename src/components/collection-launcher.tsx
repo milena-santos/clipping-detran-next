@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { civilDateInSaoPaulo, formatCivilDatePt } from "@/lib/dates/sao-paulo";
-import { useState, type FormEvent } from "react";
+import { useState, type SubmitEvent } from "react";
 import { useSubjects } from "@/components/subject-context";
 import { CollectionProgress } from "@/components/collection-progress";
 import { useCollectionJob } from "@/components/use-collection-job";
@@ -34,7 +34,7 @@ export function CollectionLauncher({ onFinished, onShowRound }: Props) {
     setSelection([...selected, id]);
   }
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (selected.length > 0 && requestedDate && requestedDate <= today) {
       void start(selected, requestedDate);
@@ -85,7 +85,7 @@ export function CollectionLauncher({ onFinished, onShowRound }: Props) {
             <button
               type="submit"
               disabled={selected.length === 0}
-              className="min-h-9 rounded-sm bg-accent px-3 py-1.5 text-sm text-accent-fg disabled:opacity-50"
+              className="min-h-9 rounded-sm bg-primary px-3 py-1.5 text-sm text-accent-fg disabled:opacity-50"
             >
               {starting ? "Registrando rodada…" : "Iniciar busca"}
             </button>
