@@ -1,4 +1,4 @@
-name: Release
+name: Notify Product Release
 
 on:
   workflow_run:
@@ -6,56 +6,21 @@ on:
     types: [completed]
     branches: [main]
 
-permissions:
-  contents: write
-
-concurrency:
-  group: release-${{ github.repository }}
-  cancel-in-progress: false
+permissions: {}
 
 jobs:
-  release:
+  notify:
     if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.workflow_run.head_sha }}
-          fetch-depth: 0
-
-      - name: Publish version from VERSION
+      - name: Notify the release coordinator
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.PRODUCT_RELEASE_TOKEN }}
+          BACKEND_REPOSITORY: ${{ github.repository_owner }}/clipping-detran-api
         run: |
           set -euo pipefail
-          VERSION="$(cat VERSION)"
-          if [[ ! "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
-            echo "::error file=VERSION::Expected a version in MAJOR.MINOR.PATCH format."
-            exit 1
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::PRODUCT_RELEASE_TOKEN is not configured here. The backend schedule can still reconcile releases."
+            exit 0
           fi
-
-          TAG="v$VERSION"
-          SHA="$(git rev-parse HEAD)"
-          if git show-ref --verify --quiet "refs/tags/$TAG"; then
-            TAG_SHA="$(git rev-parse "refs/tags/$TAG^{commit}")"
-            if [ "$TAG_SHA" != "$SHA" ]; then
-              echo "::error file=VERSION::$TAG belongs to another commit. Update VERSION before promoting to main."
-              exit 1
-            fi
-          else
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git tag -a "$TAG" "$SHA" -m "Release $TAG"
-            git push origin "refs/tags/$TAG"
-          fi
-
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Release $TAG already exists."
-          else
-            gh release create "$TAG" \
-              --title "$TAG" \
-              --generate-notes \
-              --target "$SHA" \
-              --verify-tag \
-              --latest
-          fi
+          gh api "repos/$BACKEND_REPOSITORY/dispatches" -f event_type=frontend-production-ci-passed
