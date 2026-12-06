@@ -11,6 +11,7 @@ import { ApiError } from "@/lib/api/errors";
 import { summaryStatusLabel, summaryStatusTone } from "@/lib/articles/labels";
 
 const POLL_INTERVAL = 3_000;
+const SOURCE_READ_ERROR = "Could not read the source page. Try again later.";
 
 function summaryRequestError(error: unknown, message: string) {
   if (error instanceof ApiError) {
@@ -78,6 +79,7 @@ export function ArticleSummary({
     setError("");
     try {
       setResult(await generateArticleSummary(article.id));
+      invalidateArticles();
     } catch (caught) {
       setError(
         summaryRequestError(
@@ -93,18 +95,26 @@ export function ArticleSummary({
   const failed = summary.summary_status === "failed";
   const pending = summary.summary_status === "pending";
   const generationError = failed || (pending && Boolean(summary.summary_error));
+  const sourceReadFailed = summary.summary_error === SOURCE_READ_ERROR;
+  const statusLabel = generationError
+    ? "Falha ao gerar resumo"
+    : summaryStatusLabel(summary.summary_status);
   const busy = sending || (processing && !pollError);
   const message =
     error ||
     pollError ||
-    (generationError ? "Não foi possível gerar o resumo." : "");
+    (sourceReadFailed
+      ? "Não foi possível ler a página da matéria. Você pode tentar novamente."
+      : generationError
+        ? "Não foi possível gerar o resumo."
+        : "");
   const actionClass =
     "rounded-sm border border-border px-2.5 py-1.5 text-xs text-accent hover:bg-surface-2";
 
   return (
     <div className="space-y-1.5" aria-busy={busy}>
       <p
-        className={`text-xs ${busy ? "text-status-warn" : summaryStatusTone(summary.summary_status)}`}
+        className={`text-xs ${busy ? "text-status-warn" : summaryStatusTone(generationError ? "failed" : summary.summary_status)}`}
         role="status"
       >
         {busy && (
@@ -113,7 +123,7 @@ export function ArticleSummary({
             className="mr-1.5 inline-block size-3 rounded-full border border-current border-r-transparent align-[-2px] motion-safe:animate-spin"
           />
         )}
-        {busy ? "Gerando resumo…" : summaryStatusLabel(summary.summary_status)}
+        {busy ? "Gerando resumo…" : statusLabel}
       </p>
       {summary.summary && (
         <p
