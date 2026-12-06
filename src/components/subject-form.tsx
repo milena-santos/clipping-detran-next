@@ -116,7 +116,7 @@ export function SubjectForm() {
         onClick={() => void suggest()}
       >
         {busy === "suggesting" && "Gerando sugestões…"}
-        {busy !== "suggesting" && "Sugerir termos com IA"}
+        {busy !== "suggesting" && "Sugerir termos"}
       </button>
       <label className="block space-y-1 text-sm text-text">
         <span>Termos aprovados · um por linha</span>
@@ -137,7 +137,7 @@ export function SubjectForm() {
       <button
         type="submit"
         disabled={Boolean(busy)}
-        className="rounded-sm bg-accent px-3 py-2 text-sm text-accent-fg disabled:opacity-50"
+        className="rounded-sm bg-primary px-3 py-2 text-sm text-accent-fg disabled:opacity-50"
       >
         Confirmar assunto
       </button>

@@ -174,7 +174,7 @@ export function OverviewBoard() {
             tabIndex={showAll ? 0 : undefined}
             className={
               showAll
-                ? "grid min-w-0 snap-x snap-mandatory auto-cols-[100%] grid-flow-col items-start gap-3 overflow-x-auto overflow-y-hidden [height:var(--overview-column-height,auto)] @min-[56rem]:h-auto @min-[56rem]:grid-flow-row @min-[56rem]:items-stretch @min-[56rem]:grid-cols-3"
+                ? "grid min-w-0 snap-x snap-mandatory auto-cols-[100%] grid-flow-col items-start gap-3 overflow-x-auto overflow-y-hidden [height:var(--overview-column-height,auto)] @min-[56rem]:h-auto @min-[56rem]:grid-flow-row @min-[56rem]:grid-cols-3"
                 : undefined
             }
           >
@@ -184,7 +184,7 @@ export function OverviewBoard() {
                 <section
                   key={lane.status}
                   aria-label={lane.label}
-                  className="flex min-w-0 snap-start flex-col rounded-[var(--radius)] border border-border bg-surface @min-[56rem]:min-h-72"
+                  className="flex min-w-0 snap-start flex-col rounded-[var(--radius)] border border-border bg-surface"
                 >
                   <div className="flex items-center justify-between border-b border-border px-3 py-2">
                     <p className="text-sm font-medium text-text">

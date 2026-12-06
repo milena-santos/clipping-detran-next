@@ -1,19 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f0f2f5;
-  --surface: #ffffff;
-  --surface-2: #e8ebf0;
-  --border: #d8dde5;
-  --text: #1a2332;
-  --text-muted: #5c6570;
-  --accent: #2c5f6e;
-  --accent-fg: #ffffff;
-  --status-ok: #3d7a55;
-  --status-warn: #a67c3d;
-  --status-bad: #a34b4b;
-  --grid-line: rgb(26 35 50 / 0.07);
+  color-scheme: light dark;
+  --bg: light-dark(#f0f2f5, #171819);
+  --surface: light-dark(#ffffff, #222425);
+  --surface-2: light-dark(#e8ebf0, #2c3030);
+  --border: light-dark(#d8dde5, #393d3d);
+  --text: light-dark(#1a2332, #ecece8);
+  --text-muted: light-dark(#5c6570, #afb3b0);
+  --accent: light-dark(#2c5f6e, #91bdb6);
+  --primary: light-dark(#2c5f6e, #285b58);
+  --accent-fg: light-dark(#ffffff, #f1f7f4);
+  --status-ok: light-dark(#3d7a55, #90c9a1);
+  --status-warn: light-dark(#a67c3d, #e2bb77);
+  --status-bad: light-dark(#a34b4b, #eca3a3);
+  --grid-line: light-dark(rgb(26 35 50 / 0.07), rgb(236 236 232 / 0.06));
   --radius: 6px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -24,6 +34,7 @@
   --color-text: var(--text);
   --color-text-muted: var(--text-muted);
   --color-accent: var(--accent);
+  --color-primary: var(--primary);
   --color-accent-fg: var(--accent-fg);
   --color-status-ok: var(--status-ok);
   --color-status-warn: var(--status-warn);
